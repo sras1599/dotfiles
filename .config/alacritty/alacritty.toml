@@ -14,7 +14,7 @@ TERM = "screen-256color"
 size = 10
 
 [font.normal]
-family = "SFMono Nerd Font Mono"
+family = "JetBrainsMono Nerd Font Mono"
 style = "Regular"
 
 [terminal.shell]
@@ -26,5 +26,3 @@ dynamic_padding = true
 
 [general]
 import = ["~/.config/alacritty/color_schemes.toml"]
-
-[terminal]
