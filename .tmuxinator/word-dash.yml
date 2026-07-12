@@ -1,0 +1,26 @@
+name: word-dash
+root: ~/code/projects/word-dash
+
+windows:
+  - word-dash:
+      layout: even-horizontal
+      panes:
+        -
+        -
+  - backend:
+      root: ~/code/projects/word-dash/backend
+      layout: even-horizontal
+      panes:
+        -
+        -
+  - frontend:
+      root: ~/code/projects/word-dash/frontend
+      layout: main-vertical
+      panes:
+        -
+        - npm run dev
+        - npm run storybook
+  - redis:
+      layout: tiled
+      panes:
+        - dcup
