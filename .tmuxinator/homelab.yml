@@ -1,0 +1,9 @@
+name: homelab
+root: ~/code/homelab
+
+windows:
+  - homelab:
+      layout: even-horizontal
+      panes:
+        -
+        - cd core
