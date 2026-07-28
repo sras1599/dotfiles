@@ -1,5 +1,16 @@
-name: word-dash
-root: ~/code/projects/word-dash
+<%
+  default_root = File.expand_path(
+    "~/code/projects/word-dash/worktrees/main"
+  )
+  worktree_root = File.expand_path(
+    @settings.fetch("root", default_root)
+  )
+  worktree_name = File.basename(worktree_root)
+                      .gsub(/[^a-zA-Z0-9_-]/, "-")
+%>
+
+name: word-dash-<%= worktree_name %>
+root: <%= worktree_root %>
 
 windows:
   - word-dash:
@@ -8,13 +19,13 @@ windows:
         -
         -
   - backend:
-      root: ~/code/projects/word-dash/backend
+      root: <%= File.join(worktree_root, "backend") %>
       layout: even-horizontal
       panes:
         -
         -
   - frontend:
-      root: ~/code/projects/word-dash/frontend
+      root: <%= File.join(worktree_root, "frontend") %>
       layout: main-vertical
       panes:
         -

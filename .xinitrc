@@ -1,1 +1,8 @@
+export XDG_SESSION_TYPE=x11
+export XDG_CURRENT_DESKTOP=i3
+export DESKTOP_SESSION=i3
+
+dbus-update-activation-environment --systemd \
+	DISPLAY XAUTHORITY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP DESKTOP_SESSION
+
 exec i3
