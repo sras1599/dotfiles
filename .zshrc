@@ -21,6 +21,7 @@ plugins=(
     kubectl
     rust
     slugify
+    systemd
 )
 
 # load zsh completions
