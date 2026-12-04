@@ -31,6 +31,9 @@ fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 source $ZSH/oh-my-zsh.sh
 source ~/.oh-my-zsh/custom/themes/geometry/geometry.zsh
 
+# source nvm
+source /usr/share/nvm/init-nvm.sh
+
 for file in "$HOME"/.zshrc.d/*.zsh(N); do
     source "$file"
 done

@@ -1,10 +1,26 @@
 bindsym $mod+F9 exec ~/.config/i3/toggle_sink.sh
+bindsym $mod+Shift+F9 exec ~/.config/i3/toggle_source.sh
 
 # enable natural scrolling and tapping for the touchpad
 exec --no-startup-id xinput set-prop 10 312 1
 exec --no-startup-id xinput set-prop 10 339 1
 
 exec --no-startup-id dunst
+
+# Start background apps in the system tray
+exec --no-startup-id flameshot
+exec --no-startup-id python3 ~/.config/i3/recorder.py launch
+exec --no-startup-id redshift-gtk
+
+# Place startup apps on their workspaces
+assign [class="(?i)^(obsidian|md\.obsidian\.Obsidian)$"] workspace number $ws3
+assign [class="(?i)^Slack$"] workspace number $ws4
+
+# Startup notification places only this Chrome launch on workspace 2
+exec --no-startup-id python3 ~/.config/i3/clear_startup_urgency.py
+exec --no-startup-id i3-msg 'workspace number 2; exec google-chrome-stable --profile-directory=Default --new-window; workspace number 1'
+exec --no-startup-id obsidian
+exec --no-startup-id slack --gtk-version=3
 
 # enable media keys
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%- 
@@ -28,5 +44,8 @@ bindsym $mod+k focus up
 bindsym $mod+h workspace prev
 bindsym $mod+l workspace next
 bindsym --release Print exec flameshot full -p ~/Pictures/
-bindsym --release Shift+Print exec flameshot gui -p ~/Pictures/
+bindsym --release Shift+Print exec flameshot gui -p ~/Pictures/ -c
 
+# SimpleScreenRecorder: start/pause, then finish and save.
+bindsym $mod+F10 exec --no-startup-id python3 ~/.config/i3/recorder.py toggle
+bindsym $mod+F11 exec --no-startup-id python3 ~/.config/i3/recorder.py save

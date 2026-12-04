@@ -10,7 +10,13 @@ format = "$icon $combo $prev $play $next |"
 player = "spotify"
 
 [[block]]
+block = "backlight"
+
+[[block]]
 block = "sound"
+
+[[block]]
+block = "battery"
 
 [[block]]
 block = "cpu"
