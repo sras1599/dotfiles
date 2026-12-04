@@ -1,0 +1,41 @@
+#!/bin/sh
+
+set -eu
+
+case "${AUTORANDR_CURRENT_PROFILE:-}" in
+    sarang-monitor) dpi=192 ;;
+    *) dpi=96 ;;
+esac
+
+# Hotplug invocations can inherit a reduced session environment.
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+display_id=$(systemd-escape "$DISPLAY")
+state_dir="$XDG_RUNTIME_DIR/autorandr-xsettingsd-$display_id"
+config="$state_dir/xsettingsd.conf"
+unit="autorandr-xsettingsd-$display_id.service"
+setting="Xft/DPI $((dpi * 1024))"
+
+mkdir -p "$state_dir"
+exec 9>"$state_dir/lock"
+flock 9
+
+previous_dpi=$(xrdb -query | awk '/^Xft\.dpi:/ { print $2; exit }')
+printf 'Xft.dpi: %s\n' "$dpi" | xrdb -merge
+printf '%s\n' "$setting" > "$config.new"
+mv -f "$config.new" "$config"
+
+if systemctl --user is-active --quiet "$unit"; then
+    systemctl --user kill --kill-whom=main --signal=HUP "$unit"
+else
+    systemd-run --user --quiet --collect --unit="$unit" --property=Type=exec \
+        --setenv="DISPLAY=$DISPLAY" --setenv="XAUTHORITY=${XAUTHORITY:-$HOME/.Xauthority}" \
+        /usr/bin/xsettingsd -c "$config"
+fi
+
+# Wait for xsettingsd to publish before releasing the lock to another switch.
+timeout 3 sh -c 'until dump_xsettings 2>/dev/null | grep -Fxq "$1"; do sleep 0.1; done' sh "$setting"
+
+# i3 and i3bar read Xft.dpi on startup. A restart preserves the session.
+if [ "$previous_dpi" != "$dpi" ] && i3-msg -t get_version >/dev/null 2>&1; then
+    i3-msg restart
+fi
