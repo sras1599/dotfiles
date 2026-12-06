@@ -1,0 +1,12 @@
+[Unit]
+Description=Select USB and Bluetooth playback outputs when they connect
+After=pipewire-pulse.service
+Wants=pipewire-pulse.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.config/i3/auto_switch_audio_output.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
