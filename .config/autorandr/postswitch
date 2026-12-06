@@ -12,7 +12,7 @@ export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 display_id=$(systemd-escape "$DISPLAY")
 state_dir="$XDG_RUNTIME_DIR/autorandr-xsettingsd-$display_id"
 config="$state_dir/xsettingsd.conf"
-unit="autorandr-xsettingsd-$display_id.service"
+unit="autorandr-dpi@$display_id.service"
 setting="Xft/DPI $((dpi * 1024))"
 
 mkdir -p "$state_dir"
@@ -24,12 +24,13 @@ printf 'Xft.dpi: %s\n' "$dpi" | xrdb -merge
 printf '%s\n' "$setting" > "$config.new"
 mv -f "$config.new" "$config"
 
+authority=$(printf '%s' "${XAUTHORITY:-$HOME/.Xauthority}" | sed 's/[\\"]/\\&/g')
+printf 'XAUTHORITY="%s"\n' "$authority" > "$state_dir/xsettingsd.env"
+
 if systemctl --user is-active --quiet "$unit"; then
-    systemctl --user kill --kill-whom=main --signal=HUP "$unit"
+    systemctl --user reload "$unit"
 else
-    systemd-run --user --quiet --collect --unit="$unit" --property=Type=exec \
-        --setenv="DISPLAY=$DISPLAY" --setenv="XAUTHORITY=${XAUTHORITY:-$HOME/.Xauthority}" \
-        /usr/bin/xsettingsd -c "$config"
+    systemctl --user start "$unit"
 fi
 
 # Wait for xsettingsd to publish before releasing the lock to another switch.

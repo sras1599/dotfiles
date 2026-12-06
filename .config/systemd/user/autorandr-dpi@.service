@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish DPI settings for X11 display %I
+
+[Service]
+Type=exec
+Environment=DISPLAY=%I
+EnvironmentFile=%t/autorandr-xsettingsd-%i/xsettingsd.env
+ExecStart=/usr/bin/xsettingsd -c %t/autorandr-xsettingsd-%i/xsettingsd.conf
+ExecReload=/usr/bin/kill -HUP $MAINPID
