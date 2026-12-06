@@ -1,0 +1,8 @@
+#!/bin/sh
+
+guard="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/autorandr-unlock-${DISPLAY}.lock"
+[ -f "$guard" ] || exit 1
+
+# Autorandr blocks this profile when the script returns zero.
+flock -n -E 75 "$guard" true
+[ "$?" -eq 75 ]

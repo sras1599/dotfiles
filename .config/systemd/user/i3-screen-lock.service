@@ -1,0 +1,8 @@
+[Unit]
+Description=Lock the i3 session and restore the display layout after unlock
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/xss-lock -s ${XDG_SESSION_ID} --transfer-sleep-lock -- /usr/bin/bash %h/.config/i3/lock-screen.sh
+Restart=on-failure
+RestartSec=2
