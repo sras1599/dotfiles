@@ -29,6 +29,8 @@ delete_configs() {
 
     # Handle .config directory selectively
     for SUBDIR in $(ls -A $DOTFILES_DIR/.config); do
+        # Let Stow merge user units without removing unrelated systemd config.
+        [[ "$SUBDIR" == systemd ]] && continue
         rm -rf "$TARGET_DIR/.config/$SUBDIR"
     done
 }
